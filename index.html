@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Quest SMA - Limit Trigonometri (30 Soal)</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax 3 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <!-- SheetJS CDN (Ekspor Excel Khusus Guru/Admin) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <style>
+        :root {
+            --blue-bg: #f0f9ff;
+            --blue-card: #e0f2fe;
+            --blue-primary: #0284c7;
+            --blue-dark: #0369a1;
+            --blue-accent: #0ea5e9;
+            --gold-primary: #d97706;
+            --gold-gradient: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #b45309 100%);
+            --gold-border: #f59e0b;
+            --green-success: #16a34a;
+            --red-alert: #dc2626;
+            --text-dark: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #0c4a6e;
+            background-image: radial-gradient(#0284c7 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px 0;
+        }
+
+        .app-card {
+            width: 100%;
+            max-width: 520px;
+            background: #f0f9ff;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 860px;
+            position: relative;
+            border: 4px solid var(--gold-border);
+        }
+
+        .gold-banner {
+            height: 8px;
+            background: var(--gold-gradient);
+            width: 100%;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, #0369a1 0%, #0c4a6e 100%);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            border-bottom: 2px solid var(--gold-border);
+        }
+
+        .app-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fef08a;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .btn-admin {
+            background: var(--gold-gradient);
+            border: 1px solid #ffffff;
+            color: #78350f;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-1px);
+        }
+
+        .main-content {
+            padding: 16px 18px 25px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .hero-section {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar-circle {
+            width: 78px;
+            height: 78px;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            border: 4px solid var(--gold-border);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-align: center;
+            line-height: 1.15;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--blue-dark);
+        }
+
+        .hero-subtitle {
+            font-size: 0.82rem;
+            color: #0369a1;
+            font-weight: 600;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 18px;
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.08);
+            border: 2px solid #bae6fd;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--blue-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #7dd3fc;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            outline: none;
+            background-color: #f0f9ff;
+            color: var(--text-dark);
+        }
+
+        .form-control:focus {
+            border-color: var(--blue-primary);
+            background-color: #ffffff;
+        }
+
+        .btn-submit {
+            background-color: var(--blue-primary);
+            color: white;
+            border: 2px solid #b45309;
+            padding: 13px;
+            border-radius: 14px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+            transition: all 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--blue-dark);
+        }
+
+        .screen { display: none; flex-direction: column; gap: 14px; }
+        .screen.active { display: flex; }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--blue-dark);
+            border: 1.5px solid var(--gold-border);
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            border: 2px solid #bae6fd;
+        }
+
+        .q-type-badge {
+            align-self: flex-start;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            border: 1px solid #7dd3fc;
+        }
+
+        .question-text {
+            font-size: 0.92rem;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-button {
+            background: #f0f9ff;
+            border: 2px solid #bae6fd;
+            border-radius: 12px;
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-button:hover {
+            border-color: var(--blue-primary);
+            background: #e0f2fe;
+        }
+
+        .option-button.selected {
+            border-color: var(--blue-primary);
+            background: #bae6fd;
+            font-weight: 600;
+        }
+
+        .feedback-card {
+            padding: 14px;
+            border-radius: 16px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .feedback-card.correct {
+            background: #dcfce7;
+            border: 2px solid var(--green-success);
+            color: #14532d;
+            display: flex;
+        }
+
+        .feedback-card.incorrect {
+            background: #fee2e2;
+            border: 2px solid var(--red-alert);
+            color: #7f1d1d;
+            display: flex;
+        }
+
+        .explanation-box {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: #334155;
+            border-left: 4px solid var(--gold-border);
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 18px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border: 2px solid var(--gold-border);
+        }
+
+        .score-display {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--green-success);
+            text-shadow: 1px 1px 0px var(--gold-border);
+        }
+
+        .analysis-card {
+            background: #f0f9ff;
+            border: 2px solid #7dd3fc;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: left;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .analysis-row {
+            background: white;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid #bae6fd;
+        }
+
+        .admin-box {
+            background: #ffffff;
+            border: 2px solid var(--gold-border);
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-card">
+    <div class="gold-banner"></div>
+    <header class="app-header">
+        <div class="app-title">📘 Math Quest SMA</div>
+        <button class="btn-admin" onclick="toggleAdminPanel()">👑 Admin Info</button>
+    </header>
+
+    <div class="main-content">
+
+        <!-- SCREEN 1: REGISTRASI & PANEL ADMIN GURU -->
+        <section id="screen-login" class="screen active">
+            
+            <div class="hero-section">
+                <div class="avatar-circle">Limit<br>30 Soal</div>
+                <h1 class="hero-title">Evaluasi Trigonometri</h1>
+                <p class="hero-subtitle">30 Soal Interaktif (PG 5 Opsi, B/S, & Multiple Answer)</p>
+            </div>
+
+            <!-- Panel Admin Khusus Guru -->
+            <div id="admin-panel" class="admin-box" style="display: none;">
+                <strong style="color:var(--blue-dark); font-size:0.88rem;">👑 Panel Informasi Admin / Guru:</strong>
+                <p style="margin-top:4px;"><strong>Email Tujuan:</strong> <code>herrydamayanti17@guru.sma.belajar.id</code></p>
+                <hr style="margin: 8px 0; border: 0.5px solid #bae6fd;">
+                <p><strong>Rekapitulasi Nilai Seluruh Siswa:</strong></p>
+                <button onclick="downloadAdminExcel()" style="margin-top: 6px; width: 100%; padding: 8px; background: var(--green-success); color: white; border: 1px solid #b45309; border-radius: 8px; cursor: pointer; font-weight: 700;">
+                    📊 Unduh Rekap Excel (Khusus Guru)
+                </button>
+                <p style="font-size: 0.7rem; color: #64748b; margin-top: 4px;">*Unduh file .xlsx resmi berisi daftar nilai semua siswa yang sudah tes di perangkat ini.</p>
+            </div>
+
+            <form class="form-card" onsubmit="handleStart(event)">
+                <div class="form-group">
+                    <label for="select-kelas">Pilih Kelas</label>
+                    <select id="select-kelas" class="form-control" required>
+                        <option value="">-- Pilih Kelas --</option>
+                        <option value="XII A">XII A</option>
+                        <option value="XII B">XII B</option>
+                        <option value="XII C">XII C</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="input-absen">Nomor Absen</label>
+                    <input type="number" id="input-absen" class="form-control" placeholder="Contoh: 12" min="1" max="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="input-nama">Nama Lengkap Siswa</label>
+                    <input type="text" id="input-nama" class="form-control" placeholder="Ketik nama lengkap..." required>
+                </div>
+
+                <button type="submit" class="btn-submit">Mulai Pengerjakan ➔</button>
+            </form>
+
+        </section>
+
+        <!-- SCREEN 2: QUIZ 30 SOAL -->
+        <section id="screen-quiz" class="screen">
+            <div class="quiz-header">
+                <span id="quiz-progress-text">Soal 1 dari 30</span>
+                <span id="quiz-score-text">Skor: 0</span>
+            </div>
+
+            <div class="question-card">
+                <div class="q-type-badge" id="q-type-label">Tipe A: Pilihan Ganda</div>
+                <div class="question-text" id="question-box"></div>
+                <div class="options-group" id="options-box"></div>
+
+                <button class="btn-submit" id="btn-check" onclick="checkUserAnswer()" style="margin-top: 6px;">Jawab Soal</button>
+            </div>
+
+            <!-- Feedback Card -->
+            <div id="feedback-card" class="feedback-card">
+                <div style="font-family:'Fredoka', sans-serif; font-size:1.05rem; font-weight:700;" id="feedback-title"></div>
+                <div id="feedback-message" style="font-size:0.8rem;"></div>
+                <div class="explanation-box" id="explanation-box"></div>
+                <button class="btn-submit" onclick="nextQuestion()" style="margin-top: 4px; background:var(--blue-dark);">Soal Berikutnya ➔</button>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: HASIL AKHIR & ANALISIS LENGKAP -->
+        <section id="screen-result" class="screen">
+            <div class="result-card">
+                <div style="font-size: 2.8rem;">🎓</div>
+                <h2 style="font-family:'Fredoka', sans-serif; color:var(--blue-dark);">Selesai Mengerjakan!</h2>
+                <p style="font-size:0.82rem; color:#64748b;">
+                    <strong id="res-student-nama" style="color:var(--text-dark);">Nama Siswa</strong><br>
+                    <span id="res-student-kelas">XII A</span> | No. Absen: <span id="res-student-absen">01</span>
+                </p>
+
+                <div class="score-display" id="res-final-score">0</div>
+
+                <!-- Analisis Kekuatan berdasarkan Tipe Soal A, B, C -->
+                <div class="analysis-card" id="analysis-box">
+                    <!-- Diisi otomatis oleh JavaScript -->
+                </div>
+                
+                <div id="action-status" style="padding:10px; border-radius:12px; font-size:0.75rem; background:#e0f2fe; color:var(--blue-dark); font-weight:600;">
+                    Klik tombol di bawah untuk mengirimkan skor akhir ke Email Guru.
+                </div>
+
+                <!-- Tombol Kirim Hasil (Siswa Tidak Perlu Download Excel) -->
+                <button class="btn-submit" onclick="handleSendScoreOnly()" style="width: 100%; background: var(--green-success);">
+                    ✉️ Kirim Nilai ke Guru Admin
+                </button>
+
+                <button class="btn-submit" onclick="resetApp()" style="width: 100%; background:#64748b; border:none;">
+                    Kembali ke Beranda
+                </button>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<script>
+    const ADMIN_EMAIL = "herrydamayanti17@guru.sma.belajar.id";
+    
+    let currentUser = { kelas: "", absen: "", nama: "", seed: 1 };
+    let currentQuestionIdx = 0;
+    let currentScore = 0;
+    let generatedQuestions = [];
+    let selectedAnswerIndices = [];
+    let userAnswersRecord = [];
+
+    let globalAdminRecords = JSON.parse(localStorage.getItem("mathquest_30soal_records") || "[]");
+
+    function generateSeed(str) {
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
+        return Math.abs(hash) % 50 + 1;
+    }
+
+    function toggleAdminPanel() {
+        const panel = document.getElementById("admin-panel");
+        panel.style.display = panel.style.display === "none" ? "block" : "none";
+    }
+
+    // GENERATOR 30 SOAL LENGKAP (Termasuk Soal Kontekstual & Aplikasi)
+    function build30Questions(seed) {
+        let q = [];
+
+        // =========================================================================
+        // TIPE A: PILIHAN GANDA (1-10) - 5 OPSIONAL (A, B, C, D, E)
+        // =========================================================================
+        q.push({
+            typeCategory: "Tipe A (Pilihan Ganda 5 Opsi)",
+            type: "PG",
+            typeLabel: "Tipe A: Pilihan Ganda (5 Opsi)",
+            q: `Hitunglah nilai dari limit dasar berikut: $$\\lim_{x \\to 0} \\frac{\\sin(6x)}{\\sin(2x)}$$`,
+            options: ["1", "2", "3", "4", "6"],
+            answer: 2,
+            explain: "$\\lim_{x \\to 0} \\frac{\\sin(ax)}{\\sin(bx)} = \\frac{a}{b} = \\frac{6}{2} = 3$."
+        });
+
+        q.push({
+            typeCategory: "Tipe A (Pilihan Ganda 5 Opsi)",
+            type: "PG",
+            typeLabel: "Tipe A: Pilihan Ganda (5 Opsi) - Kontekstual",
+            q: `[Sinyal Radar] Amplitudo gelombang radar kapal dirumuskan $A(t) = \\frac{\\sin(8t)}{4t}$ milivolt. Berapakah nilai amplitudo saat $t$ mendekati 0 milidetik?`,
+            options: ["0.5 mV", "1.0 mV", "2.0 mV", "4.0 mV", "8.0 mV"],
+            answer: 2,
+            explain: "$\\lim_{t \\to 0} \\frac{\\sin(8t)}{4t} = \\frac{8}{4} = 2.0$ mV."
+        });
+
+        q.push({
+            typeCategory: "Tipe A (Pilihan Ganda 5 Opsi)",
+            type: "PG",
+            typeLabel: "Tipe A: Pilihan Ganda (5 Opsi)",
+            q: `Nilai dari: $$\\lim_{x \\to 0} \\frac{\\tan(4x) \\cdot \\tan(3x)}{2x^2}$$ adalah...`,
+            options: ["3", "4", "6", "8", "12"],
+            answer: 2,
+            explain: "$\\frac{4 \\cdot 3}{2} = \\frac{12}{2} = 6$."
+        });
+
+        q.push({
+            typeCategory: "Tipe A (Pilihan Ganda 5 Opsi)",
+            type: "PG",
+            typeLabel: "Tipe A: Pilihan Ganda (5 Opsi) - Kontekstual",
+            q: `[Simpangan Pegas] Simpangan mekanis pegas dinyatakan oleh $S(x) = \\frac{1 - \\cos(4x)}{2x^2}$ meter. Berapakah simpangan saat $x \\to 0$?`,
+            options: ["1", "2", "4", "8", "16"],
+            answer: 2,
+            explain: "Gunakan $1 - \\cos(4x) = 2\\sin^2(2x)$. Maka $\\lim_{x \\to 0} \\frac{2\\sin^2(2x)}{2x^2} = 2^2 = 4$."
+        });
+
+        q.push({
+            typeCategory: "Tipe A (Pilihan Ganda 5 Opsi)",
+            type: "PG",
+            typeLabel: "Tipe A: Pilihan Ganda (5 Opsi)",
+            q: `Nilai dari $$\\lim_{x \\to 0} \\frac{\\sin(5x) + \\tan(3x)}{4x}$$ adalah...`,
+            options: ["1", "2", "3", "4", "8"],
+            answer: 1,
+            explain: "$\\frac{5 + 3}{4} = \\frac{8}{4} = 2$."
+        });
+
+        q.push({
+            typeCategory: "Tipe A (Pilihan Ganda 5 Opsi)",
+            type: "PG",
+            typeLabel: "Tipe A: Pilihan Ganda (5 Opsi)",
+            q: `Hitunglah: $$\\lim_{x \\to \\frac{\\pi}{4}} \\frac{\\cos(2x)}{\\cos x - \\sin x}$$`,
+            options: ["$-\\sqrt{2}$", "$0$", "$\\frac{1}{2}\\sqrt{2}$", "$\\sqrt{2}$", "$2\\sqrt{2}$"],
+            answer: 3,
+            explain: "$\\cos(2x) = (\\cos x - \\sin x)(\\cos x + \\sin x)$. Coret penyebut, sisa $\\cos(\\pi/4) + \\sin(\\pi/4) = \\sqrt{2}$."
+        });
+
+        q.push({
+            typeCategory: "Tipe A (Pilihan Ganda 5 Opsi)",
+            type: "PG",
+            typeLabel: "Tipe A: Pilihan Ganda (5 Opsi) - Kontekstual",
+            q: `[Kecepatan Roket Air] Kecepatan sudut roket $V(t) = \\frac{\\sin(\\pi t - \\pi)}{t - 1}$. Berapakah nilainya saat $t \\to 1$ detik?`,
+            options: ["$-\\pi$", "$-1$", "$0$", "$1$", "$\\pi$"],
+            answer: 4,
+            explain: "Misalkan $u = t - 1$. $\\lim_{u \\to 0} \\frac{\\sin(\\pi u)}{u} = \\pi$."
+        });
+
+        q.push({
+            typeCategory: "Tipe A (Pilihan Ganda 5 Opsi)",
+            type: "PG",
+            typeLabel: "Tipe A: Pilihan Ganda (5 Opsi)",
+            q: `Nilai dari $$\\lim_{x \\to 0} \\frac{x \\cdot \\tan(3x)}{1 - \\cos(2x)}$$ adalah...`,
+            options: ["$0.5$", "$1.0$", "$1.5$", "$2.0$", "$3.0$"],
+            answer: 2,
+            explain: "$\\frac{1 \\cdot 3}{2 \\cdot (2/2)^2} = \\frac{3}{2} = 1.5$."
+        });
+
+        q.push({
+            typeCategory: "Tipe A (Pilihan Ganda 5 Opsi)",
+            type: "PG",
+            typeLabel: "Tipe A: Pilihan Ganda (5 Opsi)",
+            q: `Nilai dari $$\\lim_{x \\to 0} \\frac{\\sin^2(3x)}{x \\cdot \\tan(6x)}$$ adalah...`,
+            options: ["$0.5$", "$1.0$", "$1.5$", "$3.0$", "$9.0$"],
+            answer: 2,
+            explain: "$\\frac{3 \\cdot 3}{1 \\cdot 6} = \\frac{9}{6} = 1.5$."
+        });
+
+        q.push({
+            typeCategory: "Tipe A (Pilihan Ganda 5 Opsi)",
+            type: "PG",
+            typeLabel: "Tipe A: Pilihan Ganda (5 Opsi) - Kontekstual",
+            q: `[Lensa Optik] Intensitas fokus cahaya lensa dirumuskan $I(x) = \\frac{\\sin(6x) + \\sin(2x)}{4x \\cos x}$. Berapa intensitas saat $x \\to 0$?`,
+            options: ["1", "2", "3", "4", "8"],
+            answer: 1,
+            explain: "$\\frac{6 + 2}{4 \\cdot 1} = \\frac{8}{4} = 2$."
+        });
+
+        // =========================================================================
+        // TIPE B: BENAR / SALAH (11-20)
+        // =========================================================================
+        for (let i = 11; i <= 20; i++) {
+            const isTrue = (i % 2 === 1);
+            q.push({
+                typeCategory: "Tipe B (Benar/Salah)",
+                type: "BS",
+                typeLabel: "Tipe B: Benar / Salah",
+                q: `[Pernyataan ${i}] Nilai dari limit $$\\lim_{x \\to 0} \\frac{\\tan(${i}x)}{${i}x} = ${isTrue ? 1 : 0}$$ adalah BENAR.`,
+                options: ["BENAR", "SALAH"],
+                answer: isTrue ? 0 : 1,
+                explain: `Sifat limit utama $\\lim_{u \\to 0} \\frac{\\tan u}{u} = 1$.`
+            });
+        }
+
+        // =========================================================================
+        // TIPE C: MULTIPLE ANSWER (21-30) - 5 OPSIONAL (A-E)
+        // =========================================================================
+        for (let i = 21; i <= 30; i++) {
+            q.push({
+                typeCategory: "Tipe C (Multiple Answer)",
+                type: "MA",
+                typeLabel: "Tipe C: Multiple Answer (Pilih Semua yang Benar)",
+                q: `Pilihlah SEMUA ekspresi limit di bawah ini yang bernilai **POSITIF (> 0)**:`,
+                options: [
+                    `\\(\\lim_{x \\to 0} \\frac{\\sin(${i-15}x)}{x}\\)`,
+                    `\\(\\lim_{x \\to 0} \\frac{-\\tan x}{x}\\)`,
+                    `\\(\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}\\)`,
+                    `\\(\\lim_{x \\to 0} \\cos x\\)`,
+                    `\\(\\lim_{x \\to 0} \\frac{-x}{\\sin x}\\)`
+                ],
+                answers: [0, 2, 3],
+                explain: `Opsi A (+${i-15}), Opsi C (+0.5), Opsi D (+1) bernilai positif. Opsi B dan E bernilai negatif (-1).`
+            });
+        }
+
+        return q;
+    }
+
+    function handleStart(e) {
+        e.preventDefault();
+        currentUser.kelas = document.getElementById("select-kelas").value;
+        currentUser.absen = document.getElementById("input-absen").value.trim();
+        currentUser.nama = document.getElementById("input-nama").value.trim();
+
+        if (!currentUser.kelas || !currentUser.absen || !currentUser.nama) {
+            alert("Harap isi Kelas, No. Absen, dan Nama Siswa!");
+            return;
+        }
+
+        currentUser.seed = generateSeed(currentUser.nama + currentUser.absen);
+        generatedQuestions = build30Questions(currentUser.seed);
+        currentQuestionIdx = 0;
+        currentScore = 0;
+        userAnswersRecord = [];
+
+        switchScreen("screen-quiz");
+        renderQuestion();
+    }
+
+    function switchScreen(screenId) {
+        document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+        document.getElementById(screenId).classList.add("active");
+    }
+
+    function renderQuestion() {
+        const qData = generatedQuestions[currentQuestionIdx];
+        selectedAnswerIndices = [];
+
+        document.getElementById("quiz-progress-text").innerText = `Soal ${currentQuestionIdx + 1} dari 30`;
+        document.getElementById("quiz-score-text").innerText = `Skor: ${Math.round(currentScore)}`;
+        document.getElementById("q-type-label").innerText = qData.typeLabel;
+        document.getElementById("question-box").innerHTML = qData.q;
+
+        const optBox = document.getElementById("options-box");
+        optBox.innerHTML = "";
+
+        const fbCard = document.getElementById("feedback-card");
+        fbCard.style.display = "none";
+        document.getElementById("btn-check").style.display = "block";
+
+        qData.options.forEach((optText, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-button";
+            btn.type = "button";
+            btn.id = `opt-btn-${idx}`;
+
+            let prefix = "";
+            if (qData.type === "MA") {
+                prefix = `<input type="checkbox" id="chk-${idx}" style="pointer-events:none;"> `;
+            } else {
+                prefix = `<strong>${String.fromCharCode(65 + idx)}.</strong> `;
+            }
+
+            btn.innerHTML = `${prefix} <span>${optText}</span>`;
+            btn.onclick = () => selectOption(idx, qData.type);
+            optBox.appendChild(btn);
+        });
+
+        if (window.MathJax) {
+            MathJax.typesetPromise();
+        }
+    }
+
+    function selectOption(idx, type) {
+        if (type === "PG" || type === "BS") {
+            selectedAnswerIndices = [idx];
+            document.querySelectorAll(".option-button").forEach((btn, i) => {
+                if (i === idx) btn.classList.add("selected");
+                else btn.classList.remove("selected");
+            });
+        } else if (type === "MA") {
+            const pos = selectedAnswerIndices.indexOf(idx);
+            const chk = document.getElementById(`chk-${idx}`);
+            const btn = document.getElementById(`opt-btn-${idx}`);
+
+            if (pos > -1) {
+                selectedAnswerIndices.splice(pos, 1);
+                if(chk) chk.checked = false;
+                btn.classList.remove("selected");
+            } else {
+                selectedAnswerIndices.push(idx);
+                if(chk) chk.checked = true;
+                btn.classList.add("selected");
+            }
+        }
+    }
+
+    function checkUserAnswer() {
+        if (selectedAnswerIndices.length === 0) {
+            alert("Harap pilih jawaban terlebih dahulu!");
+            return;
+        }
+
+        const qData = generatedQuestions[currentQuestionIdx];
+        let isCorrect = false;
+
+        if (qData.type === "PG" || qData.type === "BS") {
+            isCorrect = (selectedAnswerIndices[0] === qData.answer);
+        } else if (qData.type === "MA") {
+            const sortedUser = [...selectedAnswerIndices].sort();
+            const sortedAns = [...qData.answers].sort();
+            isCorrect = JSON.stringify(sortedUser) === JSON.stringify(sortedAns);
+        }
+
+        if (isCorrect) {
+            currentScore += (100 / 30); // 3.33 poin per soal
+        }
+
+        userAnswersRecord.push({
+            no: currentQuestionIdx + 1,
+            category: qData.typeCategory,
+            isCorrect: isCorrect
+        });
+
+        const fbCard = document.getElementById("feedback-card");
+        const fbTitle = document.getElementById("feedback-title");
+        const fbMsg = document.getElementById("feedback-message");
+        const fbExp = document.getElementById("explanation-box");
+
+        document.getElementById("btn-check").style.display = "none";
+
+        if (isCorrect) {
+            fbCard.className = "feedback-card correct";
+            fbTitle.innerHTML = "🎉 JAWABAN BENAR!";
+            fbMsg.innerText = "Langkah pengerjaan kamu sudah tepat!";
+        } else {
+            fbCard.className = "feedback-card incorrect";
+            fbTitle.innerHTML = "❌ JAWABAN BELUM TEPAT";
+            fbMsg.innerText = "Perhatikan pembahasan dan pembenarannya:";
+        }
+
+        fbExp.innerHTML = `<strong>💡 Pembahasan Soal:</strong><br>${qData.explain}`;
+        fbCard.style.display = "flex";
+
+        if (window.MathJax) {
+            MathJax.typesetPromise();
+        }
+    }
+
+    function nextQuestion() {
+        currentQuestionIdx++;
+        if (currentQuestionIdx < generatedQuestions.length) {
+            renderQuestion();
+        } else {
+            finishQuiz();
+        }
+    }
+
+    function finishQuiz() {
+        switchScreen("screen-result");
+        const finalScore = Math.round(currentScore);
+
+        document.getElementById("res-student-nama").innerText = currentUser.nama;
+        document.getElementById("res-student-kelas").innerText = currentUser.kelas;
+        document.getElementById("res-student-absen").innerText = currentUser.absen;
+        document.getElementById("res-final-score").innerText = finalScore;
+
+        // Simpan Record untuk Admin LocalStorage
+        const recordEntry = {
+            timestamp: new Date().toLocaleString("id-ID"),
+            kelas: currentUser.kelas,
+            absen: currentUser.absen,
+            nama: currentUser.nama,
+            skor: finalScore,
+            details: userAnswersRecord
+        };
+        globalAdminRecords.push(recordEntry);
+        localStorage.setItem("mathquest_30soal_records", JSON.stringify(globalAdminRecords));
+
+        // Render Analisis Kekuatan & Kelemahan Berdasarkan Tipe Soal
+        renderTypeAnalysis();
+    }
+
+    function renderTypeAnalysis() {
+        const box = document.getElementById("analysis-box");
+        
+        let stats = {
+            "Tipe A (Pilihan Ganda 5 Opsi)": { correct: 0, total: 0 },
+            "Tipe B (Benar/Salah)": { correct: 0, total: 0 },
+            "Tipe C (Multiple Answer)": { correct: 0, total: 0 }
+        };
+
+        userAnswersRecord.forEach(rec => {
+            if (stats[rec.category]) {
+                stats[rec.category].total++;
+                if (rec.isCorrect) stats[rec.category].correct++;
+            }
+        });
+
+        let html = `<strong style="color:var(--blue-dark); font-size:0.88rem;">📊 Analisis Performa Berdasarkan Tipe Soal:</strong>`;
+
+        for (let cat in stats) {
+            let pct = Math.round((stats[cat].correct / stats[cat].total) * 100) || 0;
+            let statusBadge = "";
+            let statusColor = "";
+
+            if (pct >= 80) {
+                statusBadge = "💪 SANGAT KUAT";
+                statusColor = "#16a34a";
+            } else if (pct >= 60) {
+                statusBadge = "👍 CUKUP KUAT";
+                statusColor = "#0284c7";
+            } else {
+                statusBadge = "⚠️ PERLU EVALUASI";
+                statusColor = "#dc2626";
+            }
+
+            html += `
+                <div class="analysis-row">
+                    <div style="display:flex; justify-content:space-between; font-weight:700;">
+                        <span>${cat}</span>
+                        <span style="color:${statusColor}">${statusBadge}</span>
+                    </div>
+                    <div style="font-size:0.75rem; color:#475569; margin-top:2px;">
+                        Benar ${stats[cat].correct} dari ${stats[cat].total} soal (${pct}%)
+                    </div>
+                </div>
+            `;
+        }
+
+        box.innerHTML = html;
+    }
+
+    function handleSendScoreOnly() {
+        const finalScore = Math.round(currentScore);
+        const statusEl = document.getElementById("action-status");
+
+        const subject = encodeURIComponent(`[NILAI 30 SOAL LIMIT] ${currentUser.kelas} - Absen ${currentUser.absen} - ${currentUser.nama}`);
+        
+        const body = encodeURIComponent(
+            `Yth. Ibu Guru Admin (${ADMIN_EMAIL}),\n\n` +
+            `Berikut adalah laporan hasil pengerjaan 30 Soal Evaluasi Limit Trigonometri:\n` +
+            `--------------------------------------------------\n` +
+            `• Kelas      : ${currentUser.kelas}\n` +
+            `• No. Absen  : ${currentUser.absen}\n` +
+            `• Nama Siswa : ${currentUser.nama}\n` +
+            `• NILAI AKHIR: ${finalScore} / 100\n` +
+            `• Waktu      : ${new Date().toLocaleString("id-ID")}\n` +
+            `--------------------------------------------------\n\n` +
+            `Terima kasih.`
+        );
+
+        statusEl.innerHTML = "✅ <strong>Membuka Aplikasi Email...</strong> Silakan klik Kirim pada email yang muncul.";
+        window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function downloadAdminExcel() {
+        if (globalAdminRecords.length === 0) {
+            alert("Belum ada data siswa yang tersimpan di perangkat ini.");
+            return;
+        }
+
+        if (typeof XLSX === 'undefined') {
+            alert("Pustaka Excel belum siap.");
+            return;
+        }
+
+        const excelData = [
+            ["REKAPITULASI EVALUASI 30 SOAL LIMIT TRIGONOMETRI (GURU ADMIN)"],
+            ["Email Admin", ADMIN_EMAIL],
+            ["Tanggal Unduh", new Date().toLocaleString("id-ID")],
+            [],
+            ["Waktu", "Kelas", "No Absen", "Nama Siswa", "Nilai Akhir (100)"]
+        ];
+
+        globalAdminRecords.forEach(rec => {
+            excelData.push([rec.timestamp, rec.kelas, rec.absen, rec.nama, rec.skor]);
+        });
+
+        const worksheet = XLSX.utils.aoa_to_sheet(excelData);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Nilai Siswa SMA");
+
+        XLSX.writeFile(workbook, `Rekap_30Soal_Trigonometri_${new Date().toISOString().slice(0,10)}.xlsx`);
+    }
+
+    function resetApp() {
+        switchScreen("screen-login");
+        document.getElementById("input-nama").value = "";
+        document.getElementById("input-absen").value = "";
+    }
+</script>
+
+</body>
+</html>
